@@ -57,4 +57,7 @@ The CircuitBreaker is implemented via a finite state machine with three normal s
 
 ![alt text](https://files.readme.io/39cdd54-state_machine.jpg)
 
-The CircuitBreaker uses a sliding window to store and aggregate the outcome of calls. You can choose between a count-based sliding window and a time-based sliding window. The count-based sliding window aggregrates the outcome of the last N calls. The time-based sliding window aggregrates the outcome of the calls of the last N seconds.
+The CircuitBreaker uses a sliding window to store and aggregate the outcome of calls. You can choose between a `count-based sliding window` and a `time-based sliding window`. The count-based sliding window aggregrates the outcome of the last N calls. The time-based sliding window aggregrates the outcome of the calls of the last N seconds.
+
+### Count-based sliding window
+The count-based sliding window is implemented with a circular array of N measurements. If the count window size is 10, the circular array has always 10 measurements. The sliding window incrementally updates a total aggregation. The total aggregation is updated when a new call outcome is recorded. When the oldest measurement is evicted(remove), the measurement is subtracted from the total aggregation and the bucket is reset. (Subtract-on-Evict)
