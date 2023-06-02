@@ -1,6 +1,6 @@
 # Link
 
-[Research and Development](https://rktirtho.com)
+[Research and Development](https://github.com/rktirtho/e-mart/wiki/Research-and-Development)
 
 [API Documentation](https://rktirtho.com)
 
