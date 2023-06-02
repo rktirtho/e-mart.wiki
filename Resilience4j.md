@@ -61,3 +61,9 @@ The CircuitBreaker uses a sliding window to store and aggregate the outcome of c
 
 ### Count-based sliding window
 The count-based sliding window is implemented with a circular array of N measurements. If the count window size is 10, the circular array has always 10 measurements. The sliding window incrementally updates a total aggregation. The total aggregation is updated when a new call outcome is recorded. When the oldest measurement is evicted(remove), the measurement is subtracted from the total aggregation and the bucket is reset. (Subtract-on-Evict)
+
+### Time-based sliding window
+The time-based sliding window is implemented with a circular array of N partial aggregations (buckets).
+If the time window size is 10 seconds, the circular array has always 10 partial aggregations (buckets). Every bucket aggregates the outcome of all calls which happen in a certain epoch second. (Partial aggregation). The head bucket of the circular array stores the call outcomes of the current epoch second. The other partial aggregations store the call outcomes of the previous seconds.
+The sliding window does not store call outcomes (tuples) individually, but incrementally updates partial aggregations (bucket) and a total aggregation.
+The total aggregation is updated incrementally when a new call outcome is recorded. When the oldest bucket is evicted, the partial total aggregation of that bucket is subtracted from the total aggregation and the bucket is reset. (Subtract-on-Evict)
