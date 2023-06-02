@@ -57,6 +57,12 @@ The CircuitBreaker is implemented via a finite state machine with three normal s
 
 ![alt text](https://files.readme.io/39cdd54-state_machine.jpg)
 
+**Closed:** In the closed state, the circuit breaker allows requests to pass through to the remote service as usual. It assumes that the remote service is functioning properly.
+
+**Open:** If the number of failures or errors crosses a predefined threshold, the circuit breaker transitions to the open state. In this state, the circuit breaker immediately stops allowing requests to pass through. Instead, it short-circuits the calls and returns an error or fallback response directly to the caller. This helps prevent further requests from overwhelming the failing service and allows it some time to recover.
+
+**Half-Open:** After a certain time duration, the circuit breaker enters the half-open state. In this state, it allows a limited number of requests to pass through to the remote service to check if it has recovered. If these requests are successful, the circuit breaker transitions back to the closed state. Otherwise, if any of the requests fail, it returns to the open state.
+
 The CircuitBreaker uses a sliding window to store and aggregate the outcome of calls. You can choose between a `count-based sliding window` and a `time-based sliding window`. The count-based sliding window aggregrates the outcome of the last N calls. The time-based sliding window aggregrates the outcome of the calls of the last N seconds.
 
 ### Count-based sliding window
