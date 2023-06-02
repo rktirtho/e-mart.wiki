@@ -124,4 +124,8 @@ Here's how the Bulkhead pattern works in Resilience4j:
 
 Resilience4j allows you to define and configure bulkheads for specific operations or components in your application. You can control the maximum concurrency, thread pool size, and resource limits for each bulkhead. This way, you can allocate resources based on the importance and characteristics of different operations.
 
-By using the Bulkhead pattern, you can achieve better fault tolerance and performance isolation in your application. It helps prevent failures from cascading across different components and ensures that critical operations or components are not negatively impacted by the behavior of others.
+By using the Bulkhead pattern, you can achieve better fault tolerance and performance isolation in your application. It helps prevent failures from cascading across different components and ensures that critical operations or components are not negatively impacted by the behaviour of others.
+
+
+# RateLimiter
+Rate limiting is a technique to prepare your API for scale and establish high availability and reliability of tour service. **It helps to detect limits surplus or limit specific type requests.** You can simply decline this over-limit request, build a queue to execute them later or combine these two approaches in some way.
