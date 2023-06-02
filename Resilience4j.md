@@ -109,4 +109,19 @@ resilience4j:
         automaticTransitionFromOpenToHalfOpenEnabled: true
 ```
 
+# Bulkhead
+Bulkhead pattern is a resilience pattern and feature that helps isolate different parts of your application from each other, preventing failures in one part from affecting the overall system. It provides a way to limit the concurrency and resource allocation for specific operations or components.
 
+The Bulkhead pattern is inspired by the bulkheads found in ships, which are compartments that help contain water in case of a breach, preventing the entire ship from sinking. Similarly, in software systems, the Bulkhead pattern provides a level of isolation and containment to limit the impact of failures.
+
+Here's how the Bulkhead pattern works in Resilience4j:
+
+**Controlling Concurrency:** The Bulkhead pattern allows you to control the maximum number of concurrent executions of a specific operation or a group of related operations. By limiting the concurrency, you can prevent one operation from overwhelming system resources and affecting the availability and performance of other operations.
+
+**Resource Allocation:** The Bulkhead pattern helps allocate resources in a controlled manner. Each bulkhead represents a pool of resources, such as threads or connections, that are dedicated to a specific operation or a set of operations. By limiting the number of resources available to each bulkhead, you can prevent resource exhaustion and ensure fair resource utilization across different components of your application.
+
+**Isolation:** With Bulkhead, failures in one part of your application are contained and do not propagate to other parts. For example, if one bulkhead experiences a failure or high latency, it does not impact the availability or performance of other bulkheads.
+
+Resilience4j allows you to define and configure bulkheads for specific operations or components in your application. You can control the maximum concurrency, thread pool size, and resource limits for each bulkhead. This way, you can allocate resources based on the importance and characteristics of different operations.
+
+By using the Bulkhead pattern, you can achieve better fault tolerance and performance isolation in your application. It helps prevent failures from cascading across different components and ensures that critical operations or components are not negatively impacted by the behavior of others.
