@@ -73,3 +73,22 @@ The time-based sliding window is implemented with a circular array of N partial 
 If the time window size is 10 seconds, the circular array has always 10 partial aggregations (buckets). Every bucket aggregates the outcome of all calls which happen in a certain epoch second. (Partial aggregation). The head bucket of the circular array stores the call outcomes of the current epoch second. The other partial aggregations store the call outcomes of the previous seconds.
 The sliding window does not store call outcomes (tuples) individually, but incrementally updates partial aggregations (bucket) and a total aggregation.
 The total aggregation is updated incrementally when a new call outcome is recorded. When the oldest bucket is evicted, the partial total aggregation of that bucket is subtracted from the total aggregation and the bucket is reset. (Subtract-on-Evict)
+
+
+## Failure rate and slow call rate thresholds
+The state of the CircuitBreaker changes from CLOSED to OPEN when the failure rate is equal or greater than a configurable threshold. For example when more than 50% of the recorded calls have failed. By default, all exceptions count as a failure. You can define a list of exceptions which should count as a failure. All other exceptions are then counted as a success unless they are ignored.
+
+The failure rate and slow call rate can only be calculated if a minimum number of calls were recorded. For example, if the minimum number of required calls is 10, then at least 10 calls must be recorded before the failure rate can be calculated. If only 9 calls have been evaluated the CircuitBreaker will not trip open even if all 9 calls have failed.
+
+The CircuitBreaker rejects calls with a `CallNotPermittedException `when it is OPEN. After a wait time duration has elapsed, the CircuitBreaker state changes from OPEN to HALF_OPEN and permits a configurable number of calls to see if the backend is still unavailable or has become available again. Further calls are rejected with a `CallNotPermittedException`, until all permitted calls have been completed. If the failure rate or slow call rate is then equal or greater than the configured threshold, the state changes back to OPEN.
+
+## Create a CircuitBreakerRegistry
+
+Resilience4j comes with an in-memory CircuitBreakerRegistry based on a ConcurrentHashMap which provides thread safety and atomicity guarantees. You can use the CircuitBreakerRegistry to manage (create and retrieve) CircuitBreaker instances. You can create a CircuitBreakerRegistry with a global default CircuitBreakerConfig for all of your CircuitBreaker instances as follows.
+
+```java
+CircuitBreakerRegistry circuitBreakerRegistry = 
+  CircuitBreakerRegistry.ofDefaults();
+```
+
+
