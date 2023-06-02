@@ -53,7 +53,7 @@ The circuit breaker is a resilience pattern and feature that helps improve the s
 
 The circuit breaker pattern is inspired by the electrical circuit breaker, which is designed to protect an electrical circuit from damage caused by an excessive current. Similarly, the circuit breaker pattern in Resilience4j protects your application from failures and reduces the impact of a failing service or dependency.
 
-The CircuitBreaker is implemented via a finite state machine with three normal states: CLOSED, OPEN and HALF_OPEN and two special states DISABLED and FORCED_OPEN.
+The CircuitBreaker is implemented via a finite state machine with three normal states: `CLOSED`, `OPEN` and `HALF_OPEN` and two special states `DISABLED` and `FORCED_OPEN`.
 
 ![alt text](https://files.readme.io/39cdd54-state_machine.jpg)
 
