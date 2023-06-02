@@ -91,4 +91,22 @@ CircuitBreakerRegistry circuitBreakerRegistry =
   CircuitBreakerRegistry.ofDefaults();
 ```
 
+[See how to configure CircuitBreaker with Java](https://resilience4j.readme.io/docs/circuitbreaker#:~:text=.ofDefaults()%3B-,Create%20and%20configure%20a%20CircuitBreaker,-You%20can%20provide)
+
+**Configure CircuitBreaker from the application.yml file**
+```yaml
+resilience4j:
+  circuitbreaker:
+    instances:
+      inventory:
+        registerHealthIndicator: true
+        event-consumer-buffer-size: 10
+        slidingWindowType: count_based
+        slidingWindowSize: 5
+        failureRateThreshold: 50
+        waitDurationInOpenState: 5s
+        permittedNumberOfCallsInHalfOpenState: 10
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+```
+
 
