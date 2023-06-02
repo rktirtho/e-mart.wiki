@@ -6,7 +6,7 @@ Resilience4j is a lightweight, fault-tolerance library designed for Java applica
 
 # Maven Dependency
 ## For Manual 
-```
+```yaml
 <dependency>
     <groupId>io.github.resilience4j</groupId>
     <artifactId>resilience4j-circuitbreaker</artifactId>
@@ -40,9 +40,9 @@ Resilience4j is a lightweight, fault-tolerance library designed for Java applica
 ```
 
 ## For Spring Boot
-```
-        <dependency>
-            <groupId>org.springframework.cloud</groupId>
-            <artifactId>spring-cloud-starter-circuitbreaker-resilience4j</artifactId>
-        </dependency>
+```yaml
+<dependency>
+    <groupId>org.springframework.cloud</groupId>
+    <artifactId>spring-cloud-starter-circuitbreaker-resilience4j</artifactId>
+</dependency>
 ```
